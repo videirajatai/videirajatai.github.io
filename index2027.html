@@ -2072,6 +2072,12 @@
         .virada-cta p { color: var(--muted); margin-bottom: 22px; }
         .virada-cta .btn-primary { display: inline-flex; }
 
+        .virada-description strong { color: var(--gold-light); font-weight: 600; }
+        .virada-meta { border-color: rgba(231,194,125,.38); box-shadow: 0 0 30px rgba(231,194,125,.08); }
+        .culto-virada-destaque { position: relative; }
+        .culto-virada-destaque::before { content: "CULTO DA VIRADA"; display: inline-block; margin: 0 auto 14px; padding: 7px 13px; border: 1px solid rgba(231,194,125,.3); border-radius: 999px; color: var(--gold); font-size: .62rem; font-weight: 700; letter-spacing: .22em; }
+        .culto-virada-destaque h3 { margin-top: 2px; }
+
         @keyframes viradaStars { from { transform: translate3d(0,0,0); } to { transform: translate3d(25px,18px,0); } }
         @keyframes yearFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
         @keyframes yearShine { 0%,35% { transform: translateX(-120%); } 60%,100% { transform: translateX(120%); } }
@@ -2118,14 +2124,14 @@
             <span class="orb orb-2"></span>
             <div class="hero-container">
                 <div class="hero-content">
-                    <div class="virada-tag"><i class="fas fa-circle"></i> Virada 2027 · Um novo tempo</div>
+                    <div class="virada-tag"><i class="fas fa-circle"></i> Virada 2027 · Culto da Virada</div>
                     <div class="hero-kicker">Igreja Videira de Jataí</div>
                     <h1 class="virada-year">2027</h1>
                     <div class="virada-subtitle">Uma nova história começa <em>aqui.</em></div>
-                    <p class="virada-description">Entre em 2027 com fé, propósito e expectativa por tudo aquilo que Deus ainda fará. Um novo ano começa, mas o nosso Deus continua sendo o mesmo.</p>
+                    <p class="virada-description">Entre em 2027 com fé, propósito e expectativa por tudo aquilo que Deus ainda fará. <strong>O Culto da Virada começa às 22h do dia 31/12.</strong> Vamos celebrar juntos a chegada de um novo tempo na presença de Deus.</p>
                     <div class="btn-group">
                         <a href="#virada" class="btn-primary">
-                            <i class="fas fa-arrow-down"></i> Viver a Virada
+                            <i class="fas fa-church"></i> Culto da Virada
                         </a>
                         <a id="btnAssistir" href="https://youtube.com/@videirajatai/streams" target="_blank" class="btn-outline">
                             <i class="fab fa-youtube"></i> Última Palavra
@@ -2136,6 +2142,10 @@
                 </div>
 
                 <div class="hero-meta">
+                    <div class="meta-chip virada-meta">
+                        <i class="fas fa-champagne-glasses"></i>
+                        <div><span>31 de dezembro</span><strong>22h00 · Culto da Virada</strong></div>
+                    </div>
                     <div class="meta-chip">
                         <i class="fas fa-calendar-alt"></i>
                         <div><span>Todos os domingos</span><strong>18h00 · Celebração</strong></div>
@@ -2178,7 +2188,7 @@
                 </div>
 
                 <div class="countdown-wrap reveal">
-                    <div class="countdown-label" id="countdownLabel">Contagem para 2027</div>
+                    <div class="countdown-label" id="countdownLabel">Contagem para o Culto da Virada · 31/12 às 22h</div>
                     <div class="countdown" id="countdown">
                         <div class="count-box"><span class="count-number" id="countDays">00</span><span class="count-name">Dias</span></div>
                         <div class="count-box"><span class="count-number" id="countHours">00</span><span class="count-name">Horas</span></div>
@@ -2205,9 +2215,10 @@
                     </div>
                 </div>
 
-                <div class="virada-cta reveal">
-                    <h3>O próximo capítulo começa agora.</h3>
-                    <p>Continue caminhando com a Videira de Jataí. Participe dos cultos, encontre uma célula e permaneça conectado.</p>
+                <div class="virada-cta reveal culto-virada-destaque">
+                    <div class="section-sub" style="justify-content:center;">31 de dezembro · 22h00</div>
+                    <h3>Grande Culto da Virada 2027</h3>
+                    <p>Vamos terminar 2026 juntos e entrar em 2027 na presença de Deus. <strong>O culto começa às 22h do dia 31/12.</strong> Separe esta noite, convide sua família e venha celebrar conosco.</p>
                     <a href="#horarios" class="btn-primary">Conheça nossa programação <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
@@ -2635,7 +2646,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         // === VIRADA 2027 · CONTAGEM REGRESSIVA ===
         function atualizarContagemVirada() {
-            const alvo = new Date('2027-01-01T00:00:00-03:00').getTime();
+            const alvo = new Date('2026-12-31T22:00:00-03:00').getTime();
             const agora = Date.now();
             const distancia = alvo - agora;
             const dias = document.getElementById('countDays');
@@ -2650,7 +2661,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 horas.textContent = '00';
                 minutos.textContent = '00';
                 segundos.textContent = '00';
-                label.textContent = '2027 chegou · Um novo tempo começou';
+                label.textContent = 'O Culto da Virada começou · Bem-vindo a 2027';
                 return;
             }
 
